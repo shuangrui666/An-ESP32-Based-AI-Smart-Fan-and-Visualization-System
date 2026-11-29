@@ -136,4 +136,4 @@ CORS(app, resources={r"/api/*": {"origins": "http://localhost:3000"}})
 
 ## 📄 许可证
 
-MIT License
+本项目采用 BSD 3-Clause License。详见根目录 [LICENSE](../LICENSE) 文件。
