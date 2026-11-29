@@ -1,0 +1,112 @@
+# PlatformIO
+.platfo*
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# Build
+build/
+*.o
+*.elf
+*.bin
+*.map
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Data (raw data should be tracked, processed may be large)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Environment
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+requirements-lock.txt
+
+# Node.js (if frontend uses npm)
+node_modules/
+package-lock.json
+npm-debug.log
+
+# Temporary
+tmp/
+temp/
+*.tmp
+*.tmp_*
+_temp_*.txt
+.temp_*.txt
+temp_*.txt
+build_log_*.txt
+*.diff
+*_diff.txt
+file_list.txt
+*.pyc
+__pycache__/
+
+# Test artifacts (ignore only in build/test output dirs)
+test_results.json
+*_readme.txt
+
+# Environment files
+.env*
+**/.env*
+!.env.example
+!**/.env.example
+
+# Local secrets
+src/communication/secrets.h
+
+# Database files
+*.db
+**/*.db
+backend/*.db
+
+# pytest cache
+**/.pytest_cache
+
+# PowerShell/Command errors (files with special characters in name)
+t *.txt
+bject *.txt
+
+# Report files (generated)
+*_REPORT.md
+*_VERIFICATION.md
+*_AUDIT.md
+*_COMPLETION.md
+*_FIX_REPORT.md
+*_REVIEW.md
+*_DIFFERENCE*.md
+*_STATUS*.md
+*_INVENTORY.md
+*_ARCHIVE*.md
+*_COMPLETION*.md
+*_DEPLOYMENT*.md
+*_CORRECTION*.md
+PHASE_*.md
+PHASE_*.diff
+EXP*__.md
+EXP*_*.md
+PHASE*_*_*.diff
