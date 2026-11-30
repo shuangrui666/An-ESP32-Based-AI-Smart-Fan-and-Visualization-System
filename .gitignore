@@ -65,3 +65,4 @@ src/communication/secrets.h
 
 # Local secrets
 src/communication/secrets.h
+-e "\n# Build logs\nbuild_log_*.txt\n\n# Temporary reports\nCOMPATIBILITY_FILE_DEPENDENCY_CHECK_REPORT.md\nCOMPILATION_VERIFICATION_REPORT.md\nCONFIG_AUDIT_REPORT.md\nCONTENT_DIFFERENCE_REPORT.md\nEND_TO_END_CONTROL_FIX_REPORT.md\nEXP013_EXP014_NUMBERING_CORRECTION_REPORT.md\nMERGE_PLAN.md\nPHASE_REPORT_LOCATION_INVENTORY.md\nPWM_FAILURE_HANDLING_FINAL_REVIEW.md\nPWM_FAILURE_HANDLING_FIX_REPORT.md\nPWM_REVIEW_REPORT.md\nPWM_SYNC_STATUS_REPORT.md\nWEB_CONTROL_FIX_REPORT.md\n\n# Temporary files\nbackup-before-merge.txt\ngit-status-before-merge.txt\npwm_branch_vs_origin_main_comparison.md\ntest_results.json\n\n# Database\nbackend/smartfan.db"  
