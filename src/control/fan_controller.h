@@ -71,6 +71,9 @@
 #define FAN_SOFT_START_TIME_MS 3000     // 软启动 3 秒
 #define FAN_SOFT_STOP_TIME_MS 2000      // 软停止 2 秒
 
+// PWM 错误处理配置
+#define MAX_PWM_ERRORS 3                // PWM 写入失败阈值，超过后进入故障状态
+
 /**
  * 风扇状态枚举
  */
@@ -78,7 +81,8 @@ enum class FanState {
     IDLE,           // 空闲状态（风扇关闭）
     SOFT_START,     // 软启动中
     RUNNING,        // 正常运行
-    SOFT_STOP       // 软停止中
+    SOFT_STOP,      // 软停止中
+    PWM_ERROR       // PWM 故障状态（写入失败达到阈值）
 };
 
 /**
@@ -189,23 +193,35 @@ public:
      */
     static const char* getStateName(FanState state);
 
+    /**
+     * @brief 重置 PWM 错误状态（从故障状态恢复）
+     * @note 调用 setGear() 成功时会自动重置错误计数器
+     */
+    void resetPwmError();
+
 private:
     int _pin;
     FanState _state;
     int _currentGear;
     int _targetGear;
     int _currentDuty;
+    int _pendingDuty;             // 待写入占空比（事务性更新）
+    bool _retryPending;           // 重试标记（指示是否需要重试 _pendingDuty）
+    int _pwmErrorCount;           // PWM 写入失败计数器
+    int _startDuty;               // 软启动/软停止起始占空比
     bool _powerOn;
     bool _initialized;
     unsigned long _stateStartTime;
     unsigned long _softStartDuration;
     unsigned long _softStopDuration;
-    
+
     /**
      * @brief 更新 PWM 输出
+     * @return true PWM 写入成功，false 失败
      * @note 使用 LEDC API 输出 PWM 信号
+     * @note 如果 _retryPending 为 true，写入 _pendingDuty；否则写入 _currentDuty
      */
-    void _updatePWM();
+    bool _updatePWM();
     
     /**
      * @brief 处理软启动状态
