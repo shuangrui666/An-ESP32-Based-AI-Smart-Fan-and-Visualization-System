@@ -55,20 +55,7 @@ npm-debug.log
 tmp/
 temp/
 *.tmp
-*.tmp_*
-_temp_*.txt
-.temp_*.txt
-temp_*.txt
-build_log_*.txt
-*.diff
-*_diff.txt
-file_list.txt
-*.pyc
-__pycache__/
-
-# Test artifacts (ignore only in build/test output dirs)
-test_results.json
-*_readme.txt
+src/communication/secrets.h
 
 # Environment files
 .env*
@@ -78,35 +65,3 @@ test_results.json
 
 # Local secrets
 src/communication/secrets.h
-
-# Database files
-*.db
-**/*.db
-backend/*.db
-
-# pytest cache
-**/.pytest_cache
-
-# PowerShell/Command errors (files with special characters in name)
-t *.txt
-bject *.txt
-
-# Report files (generated)
-*_REPORT.md
-*_VERIFICATION.md
-*_AUDIT.md
-*_COMPLETION.md
-*_FIX_REPORT.md
-*_REVIEW.md
-*_DIFFERENCE*.md
-*_STATUS*.md
-*_INVENTORY.md
-*_ARCHIVE*.md
-*_COMPLETION*.md
-*_DEPLOYMENT*.md
-*_CORRECTION*.md
-PHASE_*.md
-PHASE_*.diff
-EXP*__.md
-EXP*_*.md
-PHASE*_*_*.diff

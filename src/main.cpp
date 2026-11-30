@@ -506,7 +506,7 @@ void handleRemoteCommand() {
 
         // 发送 ACK
         if (success) {
-            String message = String("Command ") + command.command_id +
+            String message = String("Command ") + currentRemoteCommandId +
                            " executed: mode=" + currentControlMode +
                            ", gear=" + String(fanController.getCurrentGear());
             wifiManager.ackCommand(command.command_id, true, message);

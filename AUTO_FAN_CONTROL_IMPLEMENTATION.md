@@ -1,15 +1,6 @@
-$sourceHash = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
-$targetHash = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash
+> **Verification boundary (2026-11-25):** “Implementation complete” in this report refers to the firmware control logic being written and compile-reported. The scenarios below are test procedures/expected logs, not proof that the combined PIR + temperature + MOSFET + physical fan behavior passed. The standalone fan test (EXP-012) verifies only basic switching and 100% continuous operation; full automatic-control hardware integration remains pending.
 
-Write-Host "源文件 SHA256：$sourceHash"
-Write-Host "目标文件 SHA256：$targetHash"
-Write-Host "哈希完全一致：$($sourceHash -eq $targetHash)"
-
-Write-Host "`n===== EXP-013 报告内容 ====="
-Get-Content -LiteralPath $target -Encoding UTF8
-
-Write-Host "`n===== 新工作目录变更 ====="
-git -C "E:\PlatformIOProjects\SmartFan2_EXP013_main_sync" status --short# SmartFan 2.0 自动风扇控制功能实现报告
+# SmartFan 2.0 自动风扇控制功能实现报告
 
 ## 项目信息
 

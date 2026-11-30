@@ -22,10 +22,10 @@ import threading
 import time
 
 # 初始化 Flask 应用
-# 配置静态文件目录（static 目录相对于 backend/app.py）
+# 配置静态文件目录（frontend 目录相对于 backend/app.py）
 app = Flask(
     __name__,
-    static_folder='static',
+    static_folder='../frontend',
     static_url_path=''
 )
 CORS(app)  # 启用跨域支持
